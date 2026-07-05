@@ -15,19 +15,73 @@
                     <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
                         {{ __('Dashboard') }}
                     </flux:sidebar.item>
+
+                    @can('manage packages')
+                        <flux:sidebar.item icon="map" :href="route('packages.index')" :current="request()->routeIs('packages.*')" wire:navigate>
+                            {{ __('Packages') }}
+                        </flux:sidebar.item>
+                    @endcan
+
+                    @can('view bookings')
+                        @php($newBookingsCount = \App\Models\Booking::query()->where('status', \App\Enums\BookingStatus::New)->count())
+                        <flux:sidebar.item
+                            icon="clipboard-document-list"
+                            :href="route('bookings.index')"
+                            :current="request()->routeIs('bookings.*')"
+                            :badge="$newBookingsCount ?: null"
+                            badge:color="blue"
+                            wire:navigate
+                        >
+                            {{ __('Bookings') }}
+                        </flux:sidebar.item>
+                    @endcan
                 </flux:sidebar.group>
+
+                @can('manage users')
+                    <flux:sidebar.group :heading="__('Administration')" class="grid">
+                        <flux:sidebar.item icon="users" :href="route('users.index')" :current="request()->routeIs('users.*')" wire:navigate>
+                            {{ __('Users') }}
+                        </flux:sidebar.item>
+                        <flux:sidebar.item icon="shield-check" :href="route('roles.index')" :current="request()->routeIs('roles.*')" wire:navigate>
+                            {{ __('Roles & Permissions') }}
+                        </flux:sidebar.item>
+                    </flux:sidebar.group>
+                @endcan
+
+                @can('manage content')
+                    <flux:sidebar.group :heading="__('Website Content')" class="grid">
+                        <flux:sidebar.item icon="cog-6-tooth" :href="route('cms.site')" :current="request()->routeIs('cms.site')" wire:navigate>
+                            {{ __('Site Settings') }}
+                        </flux:sidebar.item>
+                        <flux:sidebar.item icon="home-modern" :href="route('cms.home')" :current="request()->routeIs('cms.home')" wire:navigate>
+                            {{ __('Home Page') }}
+                        </flux:sidebar.item>
+                        <flux:sidebar.item icon="information-circle" :href="route('cms.about')" :current="request()->routeIs('cms.about')" wire:navigate>
+                            {{ __('About Page') }}
+                        </flux:sidebar.item>
+                        <flux:sidebar.item icon="envelope" :href="route('cms.contact')" :current="request()->routeIs('cms.contact')" wire:navigate>
+                            {{ __('Contact Page') }}
+                        </flux:sidebar.item>
+                        <flux:sidebar.item icon="rectangle-stack" :href="route('cms.packages-page')" :current="request()->routeIs('cms.packages-page')" wire:navigate>
+                            {{ __('Packages Page') }}
+                        </flux:sidebar.item>
+                        <flux:sidebar.item icon="check-circle" :href="route('cms.inclusions')" :current="request()->routeIs('cms.inclusions')" wire:navigate>
+                            {{ __('Inclusions') }}
+                        </flux:sidebar.item>
+                    </flux:sidebar.group>
+                @endcan
             </flux:sidebar.nav>
 
             <flux:spacer />
 
             <flux:sidebar.nav>
-                <flux:sidebar.item icon="folder-git-2" href="https://github.com/laravel/livewire-starter-kit" target="_blank">
+                <!-- <flux:sidebar.item icon="folder-git-2" href="https://github.com/laravel/livewire-starter-kit" target="_blank">
                     {{ __('Repository') }}
                 </flux:sidebar.item>
 
                 <flux:sidebar.item icon="book-open-text" href="https://laravel.com/docs/starter-kits#livewire" target="_blank">
                     {{ __('Documentation') }}
-                </flux:sidebar.item>
+                </flux:sidebar.item> -->
             </flux:sidebar.nav>
 
             <x-desktop-user-menu class="hidden lg:block" :name="auth()->user()->name" />

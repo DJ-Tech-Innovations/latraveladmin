@@ -161,7 +161,7 @@ return [
     */
 
     'features' => [
-        Features::registration(),
+        // Features::registration(), // self-registration disabled — users are created by admins
         Features::resetPasswords(),
         Features::emailVerification(),
         Features::twoFactorAuthentication([
